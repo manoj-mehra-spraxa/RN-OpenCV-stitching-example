@@ -1,13 +1,12 @@
-//
-//  RNOpenCvLibrary.h
-//  openCVRN
-//
-//  React Native bridge for OpenCV operations
-//
-
+#if __has_include("RCTBridgeModule.h")
+#import "RCTBridgeModule.h"
+#else
 #import <React/RCTBridgeModule.h>
-#import <Foundation/Foundation.h>
+#endif
+
+#import <opencv2/imgproc/imgproc.hpp>
 
 @interface RNOpenCvLibrary : NSObject <RCTBridgeModule>
 
 @end
+
