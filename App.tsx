@@ -24,7 +24,7 @@ import {
 	ViroBox,
 	ViroConstants,
 	Viro360Image
-} from "@viro-community/react-viro";
+} from "@reactvision/react-viro";
 import { Camera } from 'expo-camera';
 import ImgToBase64 from 'react-native-image-base64';
 import PanoramaView from "@lightbase/react-native-panorama-view";
@@ -232,7 +232,7 @@ export default function App() {
 			currentPosition = PATH_POSITIONS[currentPhotoIndex + 1]
 			setCurrentPhotoIndex(currentPhotoIndex + 1);
 		};
-		setTimeout(async() => {
+		setTimeout(async () => {
 			const currentImagePath = await takeScreenshot()
 			showPoint = true
 			const pictureData: PictureData = { index: currentPhotoIndex, imgPath: currentImagePath };

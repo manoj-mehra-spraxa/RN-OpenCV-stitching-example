@@ -1,10 +1,13 @@
 #import <Foundation/Foundation.h>
-#import <EXUpdates/EXUpdatesAppController.h>
 #import <React/RCTBridgeDelegate.h>
 #import <UIKit/UIKit.h>
-
 #import <UMCore/UMAppDelegateWrapper.h>
 
-@interface AppDelegate : UMAppDelegateWrapper <RCTBridgeDelegate, EXUpdatesAppControllerDelegate>
+// ❌ REMOVE THIS LINE:
+// #import <EXUpdates/EXUpdatesAppController.h>
+
+// ✅ CHANGE THIS:
+@interface AppDelegate : UMAppDelegateWrapper <RCTBridgeDelegate>
+// ❌ OLD: @interface AppDelegate : UMAppDelegateWrapper <RCTBridgeDelegate, EXUpdatesAppControllerDelegate>
 
 @end

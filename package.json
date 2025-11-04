@@ -4,15 +4,16 @@
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "web": "expo start --web",
-    "start": "react-native start",
+    "start": "expo start --dev-client",
     "test": "jest"
   },
   "dependencies": {
-    "@viro-community/react-viro": "^2.20.2",
+    "@reactvision/react-viro": "^2.20.2",
     "expo": "~41.0.1",
     "expo-asset": "~8.3.1",
+    "expo-dev-client": "~0.6.3",
     "expo-splash-screen": "~0.10.2",
-    "expo-updates": "~0.5.4",
+    "expo-status-bar": "~1.0.4",
     "react": "16.13.1",
     "react-dom": "16.13.1",
     "react-native": "~0.63.4",
@@ -34,5 +35,7 @@
   "jest": {
     "preset": "react-native"
   },
-  "private": true
+  "private": true,
+  "name": "RN-OpenCV-stitching-example",
+  "version": "1.0.0"
 }
