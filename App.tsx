@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
 	Dimensions,
 	StyleSheet,
@@ -9,81 +9,35 @@ import {
 	Image,
 	ActivityIndicator,
 	ScrollView,
-	NativeModules
+	Alert
 } from 'react-native';
-import { Asset } from 'expo-asset';
 import {
 	ViroARScene,
 	ViroARSceneNavigator,
 	ViroSphere,
 	ViroSpinner,
-	ViroFlexView,
-	ARInitializationUI,
-	ViroARImageMarker,
-	ViroARTrackingTargets,
-	ViroBox,
 	ViroConstants,
 	Viro360Image
 } from "@reactvision/react-viro";
-import { Camera } from 'expo-camera';
 import ImgToBase64 from 'react-native-image-base64';
-import PanoramaView from "@lightbase/react-native-panorama-view";
-
-
-
-import OpenCV from "./OpenCV"
+import OpenCV from "./OpenCV";
 
 const { height, width } = Dimensions.get("window");
-const centerX = width / 2,
-	centerY = height / 2;
-
-function round(n) {
-	if (!n) {
-		return 0;
-	}
-
-	return Math.floor(n * 100) / 100;
-}
-
-let TEST_PHOTOS: PictureData[] = [
-	{
-		index: 0,
-		imgPath: require('./assets/image1.jpg')
-	},
-	{
-		index: 1,
-		imgPath: require('./assets/image2.jpg')
-	},
-	{
-		index: 2,
-		imgPath: require('./assets/image3.jpg')
-	},
-	{
-		index: 3,
-		imgPath: require('./assets/image4.jpg')
-	},
-	{
-		index: 4,
-		imgPath: require('./assets/image5.jpg')
-	},
-	{
-		index: 5,
-		imgPath: require('./assets/image6.jpg')
-	},
-]
 
 type PointPosition = {
 	position: number[]
 	rotation: number[]
 }
+
 type PictureData = {
 	index: number
 	imgPath: string
+	timestamp?: number
+	rotation?: number[]
 }
-type ARCameraData = {
 
-	cameraTransform:
-	{
+type ARCameraData = {
+	cameraTransform: {
 		forward: number[]
 		position: number[]
 		rotation: number[]
@@ -94,42 +48,8 @@ type ARCameraData = {
 	rotation: number[]
 	up: number[]
 }
-// const paths  = [
-//   { position: [0, 0, -5], rotation: [0, 0, 0] },
-// 	// { position: [1.5, 0, -5], rotation: [0, -25, 0] },
-// 	{ position: [2.5, 0, -5], rotation: [0, -25, 0] },
-// 	// { position: [3.5, 0, -5], rotation: [0, -43, 0] },
-// 	{ position: [5, 0, -5], rotation: [0, -43, 0] },
-// 	// { position: [5, 0, -3.5], rotation: [0, -60, 0] },
-// 	{ position: [5, 0, -2.5], rotation: [0, -60, 0] },
-// 	// { position: [5, 0, -1.5], rotation: [0, -60, 0] },
-// 	{ position: [5, 0, 0], rotation: [30, 85, 45] },
-// 	// { position: [5, 0, 1.5], rotation: [30, 85, 45] },
-// 	{ position: [5, 0, 2.5], rotation: [176, -64, -170] },
-// 	// { position: [5, 0, 3.5], rotation: [180, 0, -174] },
-// 	{ position: [5, 0, 5], rotation: [180, 0, -174] },
-// 	// { position: [3.5, 0, 5], rotation: [180, 0, -174] },
-// 	{ position: [2.5, 0, 5], rotation: [175, -48, 0] },
-// 	// { position: [1.5, 0, 5], rotation: [175, -48, 0] },
-// 	{ position: [0, 0, 5], rotation: [-60, 0, 0] },
-// 	// { position: [-1.5, 0, 5], rotation: [-90, 0, 0] },
-// 	{ position: [-2.5, 0, 5], rotation: [-90, 0, 0] },
-// 	// { position: [-3.5, 0, 5], rotation: [-90, 0, 0] },
-// 	{ position: [-5, 0, 5], rotation: [-120, 0, 0] },
-// 	// { position: [-5, 0, 3.5], rotation: [-150, 0, 0] },
-// 	{ position: [-5, 0, 2.5], rotation: [-150, 0, 0] },
-// 	// { position: [-5, 0, 1.5], rotation: [-150, 0, 0] },
-// 	{ position: [-5, 0, 0], rotation: [-180, 0, 0] },
-// 	// { position: [-5, 0, -1.5], rotation: [0, 0, 0] },
-// 	{ position: [-5, 0, -2.5], rotation: [0, 0, 0] },
-// 	// { position: [-5, 0, -3.5], rotation: [0, 0, 0] },
-// 	{ position: [-5, 0, -5], rotation: [0, 0, 0] },
-// 	// { position: [-3.5, 0, -5], rotation: [0, 0, 0] },
-// 	{ position: [-2.5, 0, -5], rotation: [0, 0, 0] }
-// ]
 
-
-const PATH_POSITIONS = [
+const PATH_POSITIONS: PointPosition[] = [
 	{ position: [0, 0, -5], rotation: [0, 0, 0] },
 	{ position: [1.5, 0, -5], rotation: [0, -25, 0] },
 	{ position: [2.5, 0, -5], rotation: [0, -25, 0] },
@@ -142,256 +62,353 @@ const PATH_POSITIONS = [
 	{ position: [5, 0, 1.5], rotation: [30, 85, 45] },
 	{ position: [5, 0, 2.5], rotation: [176, -64, -170] },
 	{ position: [5, 0, 3.5], rotation: [180, 0, -174] },
-	{ position: [5, 0, 5], rotation: [180, 0, -174] },
-	{ position: [3.5, 0, 5], rotation: [180, 0, -174] },
-	{ position: [2.5, 0, 5], rotation: [175, -48, 0] },
-	{ position: [1.5, 0, 5], rotation: [175, -48, 0] },
-	{ position: [0, 0, 5], rotation: [-60, 0, 0] },
-	{ position: [-1.5, 0, 5], rotation: [-90, 0, 0] },
-	{ position: [-2.5, 0, 5], rotation: [-90, 0, 0] },
-	{ position: [-3.5, 0, 5], rotation: [-90, 0, 0] },
-	{ position: [-5, 0, 5], rotation: [-120, 0, 0] },
-	{ position: [-5, 0, 3.5], rotation: [-150, 0, 0] },
-	{ position: [-5, 0, 2.5], rotation: [-150, 0, 0] },
-	{ position: [-5, 0, 1.5], rotation: [-150, 0, 0] },
-	{ position: [-5, 0, 0], rotation: [-180, 0, 0] },
-	{ position: [-5, 0, -1.5], rotation: [0, 0, 0] },
-	{ position: [-5, 0, -2.5], rotation: [0, 0, 0] },
-	{ position: [-5, 0, -3.5], rotation: [0, 0, 0] },
-	{ position: [-5, 0, -5], rotation: [0, 0, 0] },
-	{ position: [-3.5, 0, -5], rotation: [0, 0, 0] },
-	{ position: [-2.5, 0, -5], rotation: [0, 0, 0] }
-]
-
-let cameraTimeout: NodeJS.Timeout | null = null
-let isStarted = false;
-let currentPosition: PointPosition = PATH_POSITIONS[0]
-let loading = false
-let showPoint = true;
+];
 
 export default function App() {
-
 	const [imgData, setImgData] = useState<PictureData[]>([]);
-	const [message, setMessage] = useState('') // TODO: put back false
-	const [currentPhotoIndex, setCurrentPhotoIndex] = useState<number>(0)
-	const [writeAccessPermission, setWriteAccessPermission] = useState<boolean>(false)
-	const [viewMode, setViewMode] = useState<boolean>(false)
-	const [panoImage, setPanoImage] = useState<string | null>(null)
-	const [processing, setProcessing] = useState<boolean>(false)
+	const [message, setMessage] = useState('');
+	const [currentPhotoIndex, setCurrentPhotoIndex] = useState<number>(0);
+	const [viewMode, setViewMode] = useState<boolean>(false);
+	const [panoImage, setPanoImage] = useState<string | null>(null);
+	const [processing, setProcessing] = useState<boolean>(false);
+	const [autoCapture, setAutoCapture] = useState<boolean>(false);
+	const [sessionInitialized, setSessionInitialized] = useState<boolean>(false);
+	const [frameCount, setFrameCount] = useState<number>(0);
+	const [isCapturing, setIsCapturing] = useState<boolean>(false);
 
-	const ARNavigator = useRef()
+	const ARNavigator = useRef<any>();
+	const currentPositionRef = useRef<PointPosition>(PATH_POSITIONS[0]);
+	const loadingRef = useRef<boolean>(false);
+	const showPointRef = useRef<boolean>(true);
+	const previousRotationRef = useRef<number[] | null>(null);
 
-	// React.useEffect(() => {
-	// 	loadTestPhotos()
-	// }, [])
+	useEffect(() => {
+		initializeSession();
+	}, []);
 
-	// const loadTestPhotos = async () => {
-	// 	for (let i = 0; i < TEST_PHOTOS.length; i++) {
-	// 		const uri = Asset.fromModule(TEST_PHOTOS[i].imgPath).uri;
-	// 		console.log('uri', uri)
-	// 		TEST_PHOTOS[i].imgPath = uri
-	// 	}
-	// 	console.log('TEST_PHOTOS', TEST_PHOTOS)
-	// 	alert('test images are ready')
-	// }
-
-	// Effect: start photo taking process 
-	const startTakingPhotos = () => {
-		currentPosition = PATH_POSITIONS[0];
-		// setShowPoint(true)
-		isStarted = !isStarted
-	}
-
-	const handleCameraMovement = (data: ARCameraData) => {
-		// console.log('camera rotation=====', data.rotation);
-		if (!cameraTimeout && isStarted) {
-			cameraTimeout = setTimeout(() => {
-				if (!loading) {
-					if (isPointTargeted(data.rotation, currentPosition.rotation)) {
-						// console.log('inside if =======')
-						loading = true
-						takePicture()
-						// Take picture
-					} else {
-						// console.log('inside else =======')
-						loading = false
-					}
-					cameraTimeout = null
-				}
-			}, 500);
-		}
-	}
-
-	const takePicture = async () => {
-		// await stitchPhotos(TEST_PHOTOS);
-		// return // TODO: remove this
-		loading = true;
-		setMessage("Don't Move")
-		if (currentPhotoIndex < PATH_POSITIONS.length - 1) {
-			showPoint = false
-			currentPosition = PATH_POSITIONS[currentPhotoIndex + 1]
-			setCurrentPhotoIndex(currentPhotoIndex + 1);
-		};
-		setTimeout(async () => {
-			const currentImagePath = await takeScreenshot()
-			showPoint = true
-			const pictureData: PictureData = { index: currentPhotoIndex, imgPath: currentImagePath };
-			const newPhotosData = [...imgData];
-			newPhotosData.push(pictureData);
-			setImgData(newPhotosData)
-			if (currentPhotoIndex === PATH_POSITIONS.length - 1) {
-				// loading = (false)
-				setMessage("Processing Photos...")
-				await stitchPhotos(newPhotosData)
-			} else {
-				loading = false
-				setMessage("Rotate right...")
-			}
-		}, 300)
-
-	}
-
-	const takeScreenshot = async () => {
-		// check for write permissions, if not then request
-		// if (writeAccessPermission) {
-		// 	requestWriteAccessPermission();
-		// }
-
-		return ARNavigator.current._takeScreenshot("pano_" + currentPhotoIndex, false).then((retDict) => {
-			if (!retDict.success) {
-				if (retDict.errorCode == ViroConstants.RECORD_ERROR_NO_PERMISSION) {
-					alert("Please allow camera permissions!" + retDict.errorCode);
-					return false
-				}
-			} else {
-				const imageUrl = "file://" + retDict.url;
-				console.log('imageUrl', imageUrl)
-				return imageUrl
-			}
-		});
-	}
-
-
-
-	const stitchPhotos = async (photosData: PictureData[]) => {
-		setProcessing(true)
+	const initializeSession = async () => {
 		try {
-			const images64BaseArray: string[] = await get64BasedImages(photosData);
+			const result = await OpenCV.initCaptureSession({
+				maxFrames: 12,
+				debounceTime: 0.3,
+				overlapThreshold: 0.8,
+				angleTolerance: 10.0,
+				yawThreshold: -5.0
+			});
+			console.log('[App] Capture session initialized:', result);
+			setSessionInitialized(true);
+		} catch (error) {
+			console.error('[App] Failed to initialize session:', error);
+			Alert.alert('Initialization Error', 'Failed to initialize capture session');
+		}
+	};
 
-			const stitchingResult = await OpenCV.stitchImages(images64BaseArray);
-			console.log('stitchingResult$$$$$$$$$$$', stitchingResult);
-			if (stitchingResult) {
-				setMessage("")
-				setPanoImage(stitchingResult)
-				setViewMode(true)
-				// ARNavigator.current.push({ scene: PanoramicScene }) 
+	const startAutoCapture = async () => {
+		if (!sessionInitialized) {
+			Alert.alert('Not Ready', 'Capture session not initialized');
+			return;
+		}
+
+		try {
+			await OpenCV.resetCaptureSession();
+			setAutoCapture(true);
+			setFrameCount(0);
+			setCurrentPhotoIndex(0);
+			currentPositionRef.current = PATH_POSITIONS[0];
+			previousRotationRef.current = null;
+			setMessage('Align with white dot...');
+			console.log('[App] Auto-capture started');
+		} catch (error) {
+			console.error('[App] Failed to start auto-capture:', error);
+			Alert.alert('Error', 'Failed to start capture');
+		}
+	};
+
+	const handleCameraMovement = async (data: ARCameraData) => {
+		if (!autoCapture || isCapturing || processing || !sessionInitialized) return;
+
+		try {
+			// Validate direction (rightward only)
+			if (previousRotationRef.current) {
+				const directionResult = await OpenCV.validateMotionDirection(
+					previousRotationRef.current,
+					data.rotation
+				);
+
+				if (!directionResult.isValid) {
+					setMessage('Move right only ➡️');
+					return;
+				}
+			}
+
+			// Check alignment and stability
+			const captureCondition = await OpenCV.checkCaptureCondition(
+				data.rotation,
+				currentPositionRef.current.rotation,
+				0.3 // 300ms stability
+			);
+
+			if (captureCondition.isAligned && !captureCondition.isStable) {
+				setMessage('Hold steady...');
+			} else if (!captureCondition.isAligned) {
+				setMessage(`Frame ${frameCount + 1}/${PATH_POSITIONS.length} - Align with dot`);
+			}
+
+			if (captureCondition.shouldCapture) {
+				await handleAutoCapture(data.rotation);
 			}
 		} catch (error) {
-			console.log(error)
+			console.error('[App] Camera movement error:', error);
 		}
-		loading = false
-	}
+	};
 
-	const get64BasedImages = async (photosData: PictureData[]) => {
-		const imagesBased64: string[] = [];
-		let base64Image;
-		for (const photoData of photosData) {
-			base64Image = await ImgToBase64.getBase64String(photoData.imgPath)
-			imagesBased64.push(base64Image)
+	const handleAutoCapture = async (rotation: number[]) => {
+		if (loadingRef.current || isCapturing) return;
+
+		setIsCapturing(true);
+		loadingRef.current = true;
+		showPointRef.current = false;
+		setMessage("Capturing...");
+
+		try {
+			// Take screenshot
+			const imagePath = await takeScreenshot();
+			if (!imagePath) {
+				throw new Error('Failed to capture screenshot');
+			}
+
+			// Convert to base64
+			const base64Image = await ImgToBase64.getBase64String(imagePath);
+
+			// Add to buffer
+			const timestamp = Date.now() / 1000;
+			const result = await OpenCV.addImageToBuffer(
+				base64Image,
+				currentPhotoIndex,
+				timestamp,
+				rotation
+			);
+
+			console.log(`[App] Frame ${currentPhotoIndex} added to buffer:`, result);
+
+			// Update state
+			const newFrameCount = result.frameCount;
+			setFrameCount(newFrameCount);
+			previousRotationRef.current = rotation;
+
+			// Move to next position
+			if (currentPhotoIndex < PATH_POSITIONS.length - 1) {
+				const nextIndex = currentPhotoIndex + 1;
+				setCurrentPhotoIndex(nextIndex);
+				currentPositionRef.current = PATH_POSITIONS[nextIndex];
+				setMessage(`Frame ${newFrameCount}/${PATH_POSITIONS.length} captured! Next position...`);
+
+				setTimeout(() => {
+					showPointRef.current = true;
+					setMessage(`Frame ${newFrameCount + 1}/${PATH_POSITIONS.length} - Align with dot`);
+				}, 500);
+			} else {
+				// All frames captured
+				setAutoCapture(false);
+				setMessage(`${newFrameCount} frames captured! Press Finish to stitch.`);
+			}
+
+			// Check if buffer is full
+			if (result.isFull) {
+				setAutoCapture(false);
+				setMessage(`Maximum ${newFrameCount} frames captured! Press Finish.`);
+			}
+
+		} catch (error) {
+			console.error('[App] Auto-capture error:', error);
+			setMessage('Capture failed. Retrying...');
+		} finally {
+			loadingRef.current = false;
+			setIsCapturing(false);
 		}
-		return imagesBased64;
-	}
+	};
 
-	const isPointTargeted = (cameraRotation: number[], arPointCirclePosition: number[]) => {
-		if (isEqual(cameraRotation[0], arPointCirclePosition[0]) && isEqual(cameraRotation[1], arPointCirclePosition[1])) {
-			return true
-		} else {
-			return false
+	const takeScreenshot = async (): Promise<string | null> => {
+		try {
+			const retDict = await ARNavigator.current._takeScreenshot(
+				`pano_${currentPhotoIndex}`,
+				false
+			);
+
+			if (!retDict.success) {
+				if (retDict.errorCode === ViroConstants.RECORD_ERROR_NO_PERMISSION) {
+					Alert.alert('Permission Error', 'Camera permission required');
+				}
+				return null;
+			}
+
+			const imageUrl = "file://" + retDict.url;
+			console.log('[App] Screenshot captured:', imageUrl);
+			return imageUrl;
+		} catch (error) {
+			console.error('[App] Screenshot error:', error);
+			return null;
 		}
-	}
+	};
 
-	const isEqual = (firstValue: number, secondValue: number): boolean => {
-		const diff = Math.abs(firstValue) - Math.abs(secondValue);
-		// console.log("diff", diff)
-		return (Math.abs(diff)) < 10 // TODO: handle  minus value
-	}
-
-	const renderIf = (condition: boolean, content: JSX.Element) => {
-		if (condition) {
-			return content
-		} else {
-			return null
+	const handleFinish = async () => {
+		if (frameCount < 3) {
+			Alert.alert(
+				'Insufficient Frames',
+				`You need at least 3 frames to create a panorama. Currently captured: ${frameCount}`
+			);
+			return;
 		}
-	}
 
+		setProcessing(true);
+		setAutoCapture(false);
+		setMessage('Stitching panorama...');
 
+		try {
+			console.log(`[App] Starting stitch of ${frameCount} frames`);
+			const result = await OpenCV.stitchBufferedImages();
+
+			console.log('[App] Stitching completed:', {
+				frameCount: result.frameCount,
+				imageLength: result.image.length
+			});
+
+			setPanoImage(result.image);
+			setViewMode(true);
+			setMessage('');
+
+			// Reset for next capture
+			await OpenCV.resetCaptureSession();
+			setFrameCount(0);
+			setCurrentPhotoIndex(0);
+			previousRotationRef.current = null;
+
+		} catch (error: any) {
+			console.error('[App] Stitching error:', error);
+			Alert.alert(
+				'Stitching Failed',
+				error.message || 'Unable to stitch images. Try capturing again with better overlap.'
+			);
+			setMessage('Stitching failed. Try again.');
+		} finally {
+			setProcessing(false);
+		}
+	};
+
+	const handleReset = async () => {
+		try {
+			await OpenCV.resetCaptureSession();
+			setAutoCapture(false);
+			setFrameCount(0);
+			setCurrentPhotoIndex(0);
+			setViewMode(false);
+			setPanoImage(null);
+			setMessage('');
+			previousRotationRef.current = null;
+			currentPositionRef.current = PATH_POSITIONS[0];
+			console.log('[App] Session reset');
+		} catch (error) {
+			console.error('[App] Reset error:', error);
+		}
+	};
 
 	const MainScene = () => {
 		return (
-			<ViroARScene >
-				<ViroSpinner visible={loading} position={currentPosition.position} onFuse={(source: any) => console.log('hovering=========', source)} />
-				{renderIf(!viewMode, <ViroSphere
-					heightSegmentCount={20}
-					widthSegmentCount={20}
-					radius={0.1}
-					position={currentPosition.position}
-					visible={showPoint}
-				// materials={["m"]}
-				/>)}
-				{/* <ViroARImageMarker target={"cameraTarget"} onAnchorFound={takePicture}>
-					<ViroSphere position={currentPosition.position} scale={[.5, .5, .5]} />
-				</ViroARImageMarker> */}
-
-				{renderIf(viewMode, <Viro360Image
-					source={{ uri: `data:image/gif;base64,${panoImage}` }}
-					rotation={[0, 45, 0]}
-					format="RGBA8"
-				// onLoadStart={this._onLoadStart}
-				// onLoadEnd={this._onLoadEnd}
-				// onError={this._onError} 
-				/>)}
-
-			</ViroARScene >
-		)
-	}
-
-	const PanoramicScene = () => {
-		return (
-			<ViroARScene >
-				<Viro360Image
-					source={{ uri: `data:image/png;base64,${panoImage}` }}
-					rotation={[0, 45, 0]}
-					format="RGBA8"
-				// onLoadStart={this._onLoadStart}
-				// onLoadEnd={this._onLoadEnd}
-				// onError={this._onError} 
-				/>
+			<ViroARScene onCameraTransformUpdate={handleCameraMovement}>
+				{loadingRef.current && (
+					<ViroSpinner
+						visible={true}
+						position={currentPositionRef.current.position}
+					/>
+				)}
+				{!viewMode && showPointRef.current && (
+					<ViroSphere
+						heightSegmentCount={20}
+						widthSegmentCount={20}
+						radius={0.1}
+						position={currentPositionRef.current.position}
+						visible={true}
+					/>
+				)}
+				{viewMode && panoImage && (
+					<Viro360Image
+						source={{ uri: `data:image/gif;base64,${panoImage}` }}
+						rotation={[0, 45, 0]}
+						format="RGBA8"
+					/>
+				)}
 			</ViroARScene>
-		)
-	}
+		);
+	};
 
-	const panoView =
-		<ScrollView horizontal>
-			<Image source={{ uri: `data:image/png;base64,${panoImage}` }} style={{ height: height, width: width * 5 }} resizeMode="contain" />
-		</ScrollView>
-	const arView =
+	const renderControls = () => (
+		<View style={styles.controlsContainer}>
+			<View style={styles.pathFinder} />
 
-		!processing ?
-			<>
-				<ViroARSceneNavigator initialScene={{ scene: MainScene }} ref={ARNavigator} hdrEnabled={false} />
-
-				<><View style={styles.pathFinder} />
-					<View style={styles.messageContainer}>
-						<Text style={styles.message}>{message}</Text>
-						{renderIf(loading, <ActivityIndicator color='#fff' />)}
-					</View>
-					<TouchableOpacity style={styles.trigger} onPress={takePicture}>
-						<Image source={require('./assets/camera.png')} resizeMode='contain' style={styles.iconStyle} />
-					</TouchableOpacity></>
-			</> :
-			<View style={{ flex: 1, backgroundColor: 'black', justifyContent: 'center', alignItems: 'center' }}>
-				<ActivityIndicator color='#fff' />
+			<View style={styles.messageContainer}>
+				<Text style={styles.message}>{message}</Text>
+				{(isCapturing || processing) && <ActivityIndicator color='#fff' />}
 			</View>
+
+			<View style={styles.statsContainer}>
+				<Text style={styles.statsText}>
+					Frames: {frameCount}/{PATH_POSITIONS.length}
+				</Text>
+			</View>
+
+			<View style={styles.buttonRow}>
+				{!autoCapture && frameCount === 0 && !viewMode && (
+					<TouchableOpacity style={styles.startButton} onPress={startAutoCapture}>
+						<Text style={styles.buttonText}>Start Capture</Text>
+					</TouchableOpacity>
+				)}
+
+				{frameCount >= 3 && !processing && !viewMode && (
+					<TouchableOpacity style={styles.finishButton} onPress={handleFinish}>
+						<Text style={styles.buttonText}>Finish ({frameCount})</Text>
+					</TouchableOpacity>
+				)}
+
+				{(autoCapture || frameCount > 0) && !viewMode && (
+					<TouchableOpacity style={styles.resetButton} onPress={handleReset}>
+						<Text style={styles.buttonText}>Reset</Text>
+					</TouchableOpacity>
+				)}
+
+				{viewMode && (
+					<TouchableOpacity style={styles.resetButton} onPress={handleReset}>
+						<Text style={styles.buttonText}>New Capture</Text>
+					</TouchableOpacity>
+				)}
+			</View>
+		</View>
+	);
+
+	const panoView = (
+		<ScrollView horizontal>
+			<Image
+				source={{ uri: `data:image/png;base64,${panoImage}` }}
+				style={{ height: height, width: width * 5 }}
+				resizeMode="contain"
+			/>
+		</ScrollView>
+	);
+
+	const arView = !processing ? (
+		<>
+			<ViroARSceneNavigator
+				initialScene={{ scene: MainScene }}
+				ref={ARNavigator}
+				hdrEnabled={false}
+			/>
+			{renderControls()}
+		</>
+	) : (
+		<View style={styles.loadingContainer}>
+			<ActivityIndicator size="large" color='#fff' />
+			<Text style={styles.loadingText}>{message}</Text>
+		</View>
+	);
 
 	return (
 		<View style={{ flex: 1 }}>
@@ -402,61 +419,100 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-	container: {
-		flex: 1,
-		justifyContent: 'center',
-		alignItems: 'center'
+	controlsContainer: {
+		...StyleSheet.absoluteFillObject,
+		pointerEvents: 'box-none'
 	},
-
 	pathFinder: {
 		position: 'absolute',
 		height: 40,
 		width: 40,
-		top: height / 2 - 30,
-		left: width / 2 - 30,
-		borderRadius: 100,
+		top: height / 2 - 20,
+		left: width / 2 - 20,
+		borderRadius: 20,
 		borderWidth: 2,
 		borderColor: 'yellow'
 	},
 	messageContainer: {
 		position: 'absolute',
-		// height: 60,
-		// width: 60,
-		// top: height / 1.5,
-		left: width / 2 - 30,
+		top: height / 2 + 30,
+		alignSelf: 'center',
+		backgroundColor: 'rgba(0,0,0,0.7)',
+		paddingHorizontal: 20,
+		paddingVertical: 10,
+		borderRadius: 20,
+		maxWidth: width - 40,
+		alignItems: 'center'
 	},
 	message: {
 		color: '#fff',
-		marginVertical: 10
+		fontSize: 16,
+		fontWeight: '600',
+		textAlign: 'center'
 	},
-	trigger: {
+	statsContainer: {
 		position: 'absolute',
+		top: 50,
+		alignSelf: 'center',
+		backgroundColor: 'rgba(0,0,0,0.7)',
+		paddingHorizontal: 15,
+		paddingVertical: 8,
+		borderRadius: 15
+	},
+	statsText: {
+		color: '#fff',
+		fontSize: 14,
+		fontWeight: '600'
+	},
+	buttonRow: {
+		position: 'absolute',
+		bottom: 40,
+		width: '100%',
+		flexDirection: 'row',
 		justifyContent: 'center',
 		alignItems: 'center',
-		top: height - 80,
-		left: width / 2 - 35,
-		height: 70,
-		width: 70,
-		backgroundColor: 'red',
-		borderRadius: 75,
-		borderColor: 'black',
-		borderWidth: 1
+		gap: 15,
+		paddingHorizontal: 20
 	},
-	iconStyle: {
-		height: 30,
-		width: 30,
-		tintColor: '#fff'
+	startButton: {
+		backgroundColor: '#4CAF50',
+		paddingHorizontal: 30,
+		paddingVertical: 15,
+		borderRadius: 30,
+		minWidth: 150,
+		alignItems: 'center'
+	},
+	finishButton: {
+		backgroundColor: '#FF9800',
+		paddingHorizontal: 30,
+		paddingVertical: 15,
+		borderRadius: 30,
+		minWidth: 120,
+		alignItems: 'center'
+	},
+	resetButton: {
+		backgroundColor: '#f44336',
+		paddingHorizontal: 25,
+		paddingVertical: 15,
+		borderRadius: 30,
+		minWidth: 100,
+		alignItems: 'center'
+	},
+	buttonText: {
+		color: '#fff',
+		fontSize: 16,
+		fontWeight: '700'
+	},
+	loadingContainer: {
+		flex: 1,
+		backgroundColor: 'black',
+		justifyContent: 'center',
+		alignItems: 'center'
+	},
+	loadingText: {
+		color: '#fff',
+		fontSize: 18,
+		marginTop: 20,
+		fontWeight: '600'
 	}
-	// path: {
-	// 	position: 'absolute',
-	// 	left: 150,
-	// 	right: 150,
-	// 	width: '100%'
-	// },
-	// pathPoint: {
-	// 	height: 15,
-	// 	width: 15,
-	// 	marginHorizontal: 20
-	// }
 });
-
