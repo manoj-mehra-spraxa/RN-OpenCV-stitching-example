@@ -7,17 +7,21 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0AB0D40BD1BDCBC6E03FDBB2 /* DirectionValidator.m in Sources */ = {isa = PBXBuildFile; fileRef = EA97C93A83DA709534AA9DF1 /* DirectionValidator.m */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB11A68108700A75B9A /* LaunchScreen.xib */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
 		45F5D10CA6B84D56B54A128F /* noop-file.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78F1CC83AB714287A804E810 /* noop-file.swift */; };
+		47C6D15782C3CDAA2F71AB40 /* CapturedFrame.m in Sources */ = {isa = PBXBuildFile; fileRef = F052769023C1919789832540 /* CapturedFrame.m */; };
+		69E9C564C415CB0F7A3F7692 /* CaptureBufferManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 20C84E4BF11C4CF04FF65FA3 /* CaptureBufferManager.m */; };
 		8F73F7A2269DA036006F7CF8 /* RNOpenCvLibrary.mm in Sources */ = {isa = PBXBuildFile; fileRef = 8F73F79B269DA035006F7CF8 /* RNOpenCvLibrary.mm */; };
 		8F73F7A3269DA036006F7CF8 /* UIImage+OpenCV.mm in Sources */ = {isa = PBXBuildFile; fileRef = 8F73F79D269DA036006F7CF8 /* UIImage+OpenCV.mm */; };
 		8F73F7A4269DA036006F7CF8 /* UIImage+Rotate.m in Sources */ = {isa = PBXBuildFile; fileRef = 8F73F7A0269DA036006F7CF8 /* UIImage+Rotate.m */; };
 		8F73F7A5269DA036006F7CF8 /* stitching.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8F73F7A1269DA036006F7CF8 /* stitching.cpp */; };
 		8F73F7A6269DB9E9006F7CF8 /* main.jsbundle in Resources */ = {isa = PBXBuildFile; fileRef = 008F07F21AC5B25A0029DE68 /* main.jsbundle */; };
+		A9E70C7890CBAB760F86A5AD /* AlignmentDetector.m in Sources */ = {isa = PBXBuildFile; fileRef = 78A097F7E5D8AEF5E9DB69ED /* AlignmentDetector.m */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
 		C6F58F54DE55F74E99C33DC1 /* Pods_openCVRN.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 43E511E7ABB66FDD33EBB4D4 /* Pods_openCVRN.framework */; };
 /* End PBXBuildFile section */
@@ -31,9 +35,13 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = openCVRN/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = openCVRN/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = openCVRN/main.m; sourceTree = "<group>"; };
+		20C84E4BF11C4CF04FF65FA3 /* CaptureBufferManager.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = CaptureBufferManager.m; path = OpenCV/CaptureBufferManager.m; sourceTree = "<group>"; };
 		3AB59D3D19C35660577DDBBC /* Pods-openCVRN.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-openCVRN.debug.xcconfig"; path = "Target Support Files/Pods-openCVRN/Pods-openCVRN.debug.xcconfig"; sourceTree = "<group>"; };
 		43E511E7ABB66FDD33EBB4D4 /* Pods_openCVRN.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_openCVRN.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		78A097F7E5D8AEF5E9DB69ED /* AlignmentDetector.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = AlignmentDetector.m; path = OpenCV/AlignmentDetector.m; sourceTree = "<group>"; };
 		78F1CC83AB714287A804E810 /* noop-file.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = "noop-file.swift"; path = "openCVRN/noop-file.swift"; sourceTree = "<group>"; };
+		8396F4AD9094891C77A92CF7 /* CapturedFrame.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CapturedFrame.h; path = OpenCV/CapturedFrame.h; sourceTree = "<group>"; };
+		87067828EC05F6AD55415EDB /* AlignmentDetector.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = AlignmentDetector.h; path = OpenCV/AlignmentDetector.h; sourceTree = "<group>"; };
 		8F73F799269DA035006F7CF8 /* PrefixHeader.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PrefixHeader.pch; sourceTree = "<group>"; };
 		8F73F79A269DA035006F7CF8 /* RNOpenCvLibrary.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RNOpenCvLibrary.h; sourceTree = "<group>"; };
 		8F73F79B269DA035006F7CF8 /* RNOpenCvLibrary.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = RNOpenCvLibrary.mm; sourceTree = "<group>"; };
@@ -44,10 +52,14 @@
 		8F73F7A0269DA036006F7CF8 /* UIImage+Rotate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIImage+Rotate.m"; sourceTree = "<group>"; };
 		8F73F7A1269DA036006F7CF8 /* stitching.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = stitching.cpp; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = openCVRN/SplashScreen.storyboard; sourceTree = "<group>"; };
+		AED723CD3D2F97C71D55B501 /* DirectionValidator.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DirectionValidator.h; path = OpenCV/DirectionValidator.h; sourceTree = "<group>"; };
 		B2B808B005A24ACEA8C62765 /* Pods-openCVRN.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-openCVRN.release.xcconfig"; path = "Target Support Files/Pods-openCVRN/Pods-openCVRN.release.xcconfig"; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
+		CB9A0DA3F276124D98360416 /* CaptureBufferManager.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CaptureBufferManager.h; path = OpenCV/CaptureBufferManager.h; sourceTree = "<group>"; };
+		EA97C93A83DA709534AA9DF1 /* DirectionValidator.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DirectionValidator.m; path = OpenCV/DirectionValidator.m; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		ED2971642150620600B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS12.0.sdk/System/Library/Frameworks/JavaScriptCore.framework; sourceTree = DEVELOPER_DIR; };
+		F052769023C1919789832540 /* CapturedFrame.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = CapturedFrame.m; path = OpenCV/CapturedFrame.m; sourceTree = "<group>"; };
 		FD6D52E781254189BAB29CF7 /* openCVRN-Bridging-Header.h */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.c.h; name = "openCVRN-Bridging-Header.h"; path = "openCVRN/openCVRN-Bridging-Header.h"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -63,6 +75,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		122BFE6BD81F8A0FF97B54CB /* OpenCV */ = {
+			isa = PBXGroup;
+			children = (
+				8396F4AD9094891C77A92CF7 /* CapturedFrame.h */,
+				F052769023C1919789832540 /* CapturedFrame.m */,
+				CB9A0DA3F276124D98360416 /* CaptureBufferManager.h */,
+				20C84E4BF11C4CF04FF65FA3 /* CaptureBufferManager.m */,
+				87067828EC05F6AD55415EDB /* AlignmentDetector.h */,
+				78A097F7E5D8AEF5E9DB69ED /* AlignmentDetector.m */,
+				AED723CD3D2F97C71D55B501 /* DirectionValidator.h */,
+				EA97C93A83DA709534AA9DF1 /* DirectionValidator.m */,
+			);
+			name = OpenCV;
+			path = OpenCV;
+			sourceTree = "<group>";
+		};
 		13B07FAE1A68108700A75B9A /* openCVRN */ = {
 			isa = PBXGroup;
 			children = (
@@ -107,6 +135,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				D65327D7A22EEC0BE12398D9 /* Pods */,
+				122BFE6BD81F8A0FF97B54CB /* OpenCV */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -339,6 +368,10 @@
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 				8F73F7A5269DA036006F7CF8 /* stitching.cpp in Sources */,
 				45F5D10CA6B84D56B54A128F /* noop-file.swift in Sources */,
+				47C6D15782C3CDAA2F71AB40 /* CapturedFrame.m in Sources */,
+				69E9C564C415CB0F7A3F7692 /* CaptureBufferManager.m in Sources */,
+				A9E70C7890CBAB760F86A5AD /* AlignmentDetector.m in Sources */,
+				0AB0D40BD1BDCBC6E03FDBB2 /* DirectionValidator.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
